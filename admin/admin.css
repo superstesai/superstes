@@ -1,0 +1,56 @@
+/* Admin (launch gate), restyled to the site: black, marble serif, gold hairlines. Ids and behaviour unchanged. */
+@font-face { font-family: "Bodoni Moda"; src: url(/fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(/fonts/bodoni-moda-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+:root { --bg: #0a0a0a; --panel: #111110; --line: rgba(217, 212, 204, .14); --gold-line: rgba(201, 164, 92, .34); --ink: #d9d4cc; --ink2: rgba(217, 212, 204, .72); --mute: #8c8780; --gold: #c9a45c; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); font: 17px/1.55 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 12; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 72px; }
+.head { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--gold-line); }
+.head h1 { font-size: 34px; font-weight: 500; margin: 0; flex: 1; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
+.head h1 em { color: var(--gold); }
+.card { background: var(--panel); border: 1px solid var(--line); border-top-color: var(--gold-line); border-radius: 2px; padding: 26px; }
+.card h2 { margin: 0 0 8px; font-size: 24px; font-weight: 500; font-variation-settings: "opsz" 48; }
+.mute { color: var(--mute); margin: 0 0 18px; font-style: italic; }
+.small { font-size: 13px; margin-top: 8px; }
+.state { margin: 0 0 4px; padding: 10px 12px; border: 1px solid var(--line); font: 13px "JetBrains Mono", Consolas, monospace; color: var(--ink2); }
+.state.on { border-color: var(--gold); color: var(--gold); }
+/* the one tracked-caps voice */
+label, button { text-transform: uppercase; letter-spacing: .2em; }
+label { display: block; font-size: 11px; color: var(--mute); margin: 18px 0 6px; }
+h1, h2 { text-wrap: balance; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--ink); color: var(--bg); padding: 6px 12px; }
+input[type=password], input:not([type]), input[type=url] { width: 100%; padding: 11px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 2px; font: 14px "JetBrains Mono", Consolas, monospace; }
+input:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; border-color: var(--gold); }
+fieldset { border: 1px solid var(--line); border-radius: 2px; margin: 22px 0 0; padding: 8px 14px 12px; }
+legend { color: var(--ink2); font-size: 14px; font-style: italic; padding: 0 6px; }
+.check { display: flex; gap: 10px; align-items: center; color: var(--ink); font-size: 15px; letter-spacing: 0; text-transform: none; margin: 10px 0 0; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--gold); }
+button { margin-top: 22px; padding: 12px 22px; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); border-radius: 99px; font: 600 12px "Bodoni Moda", Georgia, serif; cursor: pointer; transition: background-color .18s, color .18s; }
+button:hover { background: #fff; }
+button:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: wait; }
+button.ghost { margin: 0; background: transparent; color: var(--ink2); border-color: var(--line); }
+button.ghost:hover { border-color: var(--gold); color: var(--ink); }
+.msg { min-height: 1.5em; margin: 12px 0 0; font-size: 15px; }
+.msg.ok { color: var(--gold); }
+.msg.bad { color: var(--ink); border-left: 2px solid var(--gold); padding-left: 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* panel: status list, error tail, X kit */
+#editor { display: grid; gap: 22px; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.row button { margin: 0; }
+h3 { font-size: 15px; font-weight: 500; margin: 22px 0 8px; color: var(--ink2); font-style: italic; }
+.kv { display: grid; grid-template-columns: minmax(130px, 34%) 1fr; gap: 6px 14px; margin: 0; font-size: 15px; }
+.kv dt { color: var(--mute); font-size: 13px; }
+.kv dd { margin: 0; font: 13px/1.5 "JetBrains Mono", Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.note { margin: 14px 0 0; padding: 10px 12px; border-left: 2px solid var(--gold); color: var(--ink2); font-size: 14px; }
+.log { margin: 0; max-height: 260px; overflow: auto; padding: 12px; background: var(--bg); border: 1px solid var(--line); font: 12px/1.55 "JetBrains Mono", Consolas, monospace; color: var(--ink2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.kit { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.kit li { border-top: 1px solid var(--line); padding-top: 12px; }
+.kit-id { margin: 0 0 4px; font: 11px "JetBrains Mono", Consolas, monospace; color: var(--gold); }
+.kit-text { margin: 0 0 6px; white-space: pre-wrap; font-size: 15px; }
+.kit-go, .small a { color: var(--gold); }
+input[name=banner] { width: 100%; }
+@media (max-width: 520px) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: 6px; } }

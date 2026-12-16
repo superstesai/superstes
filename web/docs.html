@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Docs · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap">
+  <header class="page-head">
+    <div class="ph-text">
+      <p class="cap">Docs</p>
+      <h1 class="marble">How it works</h1>
+      <p class="aside">{{one_liner}}</p>
+    </div>
+    <figure class="panel" aria-hidden="true"><picture><source type="image/avif" srcset="/art/keytree-900.avif"><source type="image/webp" srcset="/art/keytree-900.webp"><img src="/art/keytree-900.jpg" width="900" height="900" alt="" decoding="async"></picture><img class="seal" src="/art/mark-gold.svg" alt="" width="84" height="84"></figure>
+  </header>
+
+  <h2 id="wots">WOTS+ in one paragraph</h2>
+  <p>A WOTS+ key is 67 secret 32-byte values. Each one is the start of a hash chain 15 steps long; the public key is the 67 chain ends. To sign a 32-byte message, split it into 64 digits of 0 to 15, add 3 checksum digits, and for each digit reveal the chain value that many steps in. Anyone can finish each chain with the same hash function and compare the result with the public key. Forging means running a hash backwards, which no known computer can do, quantum computers included (Grover's search only halves the effective bits). The checksum stops anyone from raising a digit using a revealed value. The price: a key must sign only once, because two signatures reveal more of each chain.</p>
+  <p>The verifier is <a href="/source/WotsVerifier.sol">WotsVerifier.sol</a>, copied unchanged from our earlier PERMAFROST build: keccak256, w = 16, 67 chains. The same algorithm runs in your browser and in the agent (<a href="/source/wots.mjs">wots.mjs</a>), checked against the Solidity reference signer by test vectors.</p>
+
+  <h2 id="tree">The key tree</h2>
+  <p>One-time keys need many keys. The agent gets 1,024 of them, built from one 32-byte seed. Their 1,024 public-key hashes are the leaves of a Merkle tree; the account stores only the root. Each trade names its leaf index and sends the 10 sibling hashes on the path to the root (the auth path). The account checks the signature against that leaf, walks the path to the root, and marks the leaf used in a bitmap. A used leaf can never sign again on this account. When keys run low (the agent warns at 10 % left) the owner rotates in a new tree.</p>
+  <p>The owner has a separate tree of 64 keys. Owner keys set the policy, pause and unpause, rotate either tree and withdraw. Agent keys can only trade, and only inside the policy.</p>
+
+  <h2 id="account">What the account enforces</h2>
+  <table><tbody>
+    <tr><td>Allowed tokens</td><td>Every trade swaps USDG for an allowed stock token or back. Anything else reverts.</td></tr>
+    <tr><td>Router</td><td>Only the router in the policy (Uniswap SwapRouter02 on {{chain}}). The approval is reset to zero after each swap.</td></tr>
+    <tr><td>Caps</td><td>Per trade, per UTC day and per week (Monday 00:00 UTC), counted in USDG. Sells count at the larger of the pool's spot value and its 10-minute average (TWAP), so a price pushed down in the same block cannot shrink them.</td></tr>
+    <tr><td>Pool</td><td>Each allowed token trades in one pool only (one fee tier), fixed in the policy. A thin pool someone else creates for the same token is refused.</td></tr>
+    <tr><td>Slippage</td><td>The trade's minimum output must be within the max slippage of the larger of the pool's spot output and its 10-minute TWAP output, and the router must deliver at least that minimum.</td></tr>
+    <tr><td>Pause</td><td>A paused account refuses every trade.</td></tr>
+    <tr><td>Who sends</td><td>Anyone can submit a signed action. The sender's ECDSA key has no authority: the contract never reads it.</td></tr>
+  </tbody></table>
+
+  <h2 id="agent">The agent</h2>
+  <p>You write rules in plain words. A compiler turns them into JSON: with an LLM if the server has a key (Anthropic, default model claude-haiku-5-5, or any OpenAI-compatible endpoint), otherwise the deterministic rules engine, labelled "rules engine (no LLM)". You read the JSON and confirm it. Every tick the agent reads the pool price, checks your stop rules, asks the contract with <code>eth_call</code> whether the trade fits the policy, signs with the next unused leaf, simulates and submits through a relayer that only pays gas. Every decision and its reason goes into an append-only journal. The agent's seed is encrypted at rest with a passphrase from the server's environment and is never logged or returned by the API.</p>
+
+  <h2 id="threats">Threat model</h2>
+  <table><thead><tr><th>Attacker has</th><th>What they can do</th></tr></thead><tbody>
+    <tr><td>The relayer's ECDSA key (or breaks it with a quantum computer)</td><td>Spend the relayer's gas money. Nothing in the account. Try it on the <a href="/killtest">kill test</a>.</td></tr>
+    <tr><td>Every signature ever published</td><td>Nothing: each leaf is marked used, and each signature covers the chain id, the account, the nonce, the leaf and the exact action.</td></tr>
+    <tr><td>Control of the agent's brain (bad LLM output, prompt injection, a bug)</td><td>Trade inside the caps you set: allowed tokens, through the allowed router, up to your per-trade, daily and weekly limits, within the slippage limit. You can pause it with an owner key.</td></tr>
+    <tr><td>The agent's seed</td><td>The same as above until you rotate the agent tree. They cannot withdraw or change the policy: that needs the owner tree.</td></tr>
+    <tr><td>The owner's seed</td><td>Everything. Keep it offline.</td></tr>
+  </tbody></table>
+
+  <h2 id="limits">Honest limits</h2>
+  <ul>
+    <li>WOTS+ keys are one-time. An agent tree has 1,024 actions; then the owner must rotate it (one owner signature).</li>
+    <li>The LLM can be wrong. That is why the caps live on-chain and you confirm the compiled JSON first.</li>
+    <li>{{chain}} itself and the relayer still use ECDSA for gas and blocks. The money in the account does not depend on them; liveness does.</li>
+    <li>The slippage floor uses the better of the pool's spot price and its 10-minute TWAP, so a same-block sandwich cannot loosen it; a trader can still take up to your slippage limit on each trade, and a price that really moves for 10 minutes moves the reference too. If the spot price drops well below the TWAP, sells wait until the two agree again.</li>
+    <li>Stop rules are run by the agent, not by the contract, and use the fork pool's own price history.</li>
+    <li>Prices and liquidity come from third-party Uniswap pools on {{chain}}. Thin pools mean more price impact.</li>
+    <li>Signatures are large: about 2.1 KB plus the auth path, and an execute costs about 425,000 to 620,000 gas (see <a href="/verify">Verify</a>).</li>
+    <li>The contracts are not audited by a third party. Today everything runs on a local fork; a mainnet version is planned after the owner deploys.</li>
+  </ul>
+
+  <h2 id="api">API</h2>
+  <p>Every page on this site reads <code>/api/*</code> only. The endpoints are listed in <code>docs/API.md</code> in the repository.</p>
+</main>
+<!--@footer-->
+</body>
+</html>

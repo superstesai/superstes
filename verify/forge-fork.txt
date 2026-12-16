@@ -1,0 +1,41 @@
+$ forge test --match-contract Fork -vv
+No files changed, compilation skipped
+
+Ran 7 tests for test/Fork.t.sol:ForkTest
+[PASS] test_fork_buyNvda_thenSell_throughRealRouter() (gas: 2130340)
+Logs:
+  block.number (Arbitrum Orbit: L1 estimate) 26641333
+  bought NVDA wei 165393925900208967
+  execute gas, buy NVDA via SwapRouter02 (h=3): 615091
+  sold back for USDG units 19980005
+  execute gas, sell NVDA (h=3): 512584
+
+[PASS] test_fork_buyTsla_3000pool() (gas: 907633)
+Logs:
+  block.number (Arbitrum Orbit: L1 estimate) 26641333
+
+[PASS] test_fork_ecdsaRelayerCannotDrain() (gas: 227200)
+Logs:
+  block.number (Arbitrum Orbit: L1 estimate) 26641333
+
+[PASS] test_fork_ownerSwap_realRouter() (gas: 1878505)
+Logs:
+  block.number (Arbitrum Orbit: L1 estimate) 26641333
+  ownerSwap gas, buy NVDA via SwapRouter02 (h=3): 627311
+
+[PASS] test_fork_policyRefusesOverCap_andUnlistedToken() (gas: 310225)
+Logs:
+  block.number (Arbitrum Orbit: L1 estimate) 26641333
+
+[PASS] test_fork_tickMathAndTwap_realPools() (gas: 164020)
+Logs:
+  block.number (Arbitrum Orbit: L1 estimate) 26641333
+  NVDA out for $20: spot / 10-min TWAP 165478032345449645 165508843382902544
+
+[PASS] test_fork_unpinnedFeeTier_refused() (gas: 31980)
+Logs:
+  block.number (Arbitrum Orbit: L1 estimate) 26641333
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 48.89s (145.96s CPU time)
+
+Ran 1 test suite in 48.89s (48.89s CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)

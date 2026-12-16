@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<link rel="stylesheet" href="/css/agent.css">
+<title>Wallet · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap wallet-page">
+  <header class="page-head">
+    <div class="ph-text">
+      <p class="cap">Post-quantum wallet · fork of {{chain}}</p>
+      <h1 class="marble">A wallet that signs with hashes.</h1>
+      <p class="aside">Your account only moves money on a WOTS+ signature from your own key tree, made in this browser. Use it by hand, or switch the agent on and let it trade inside your caps. Same contract either way.</p>
+    </div>
+    <figure class="panel" aria-hidden="true"><picture><source type="image/avif" srcset="/art/eye-detail-900.avif"><source type="image/webp" srcset="/art/eye-detail-900.webp"><img src="/art/eye-detail-900.jpg" width="900" height="900" alt="" decoding="async"></picture><img class="seal" src="/art/mark-gold.svg" alt="" width="84" height="84"></figure>
+  </header>
+
+  <section id="w-start" aria-labelledby="h-start">
+    <h2 id="h-start">Open a wallet</h2>
+    <div class="w-grid">
+      <div class="w-card">
+        <p class="cap">New</p>
+        <h3>Create a wallet</h3>
+        <p class="dim">Makes your owner key tree here (64 one-time keys) and deploys your account on the fork. Allowed tokens and caps: <span id="w-default" class="mono">…</span></p>
+        <button type="button" id="w-create">Create my wallet</button>
+        <p id="w-create-status" class="dim mono" aria-live="polite"></p>
+      </div>
+      <div class="w-card">
+        <p class="cap">Recover</p>
+        <h3>From a backup file</h3>
+        <label for="w-file">Backup file (.json)</label>
+        <input type="file" id="w-file" accept="application/json,.json">
+        <label for="w-pass-r">Passphrase</label>
+        <input type="password" id="w-pass-r" autocomplete="current-password">
+        <button type="button" class="ghost" id="w-recover">Recover</button>
+      </div>
+      <div class="w-card">
+        <p class="cap">This browser</p>
+        <h3>Your wallets</h3>
+        <label for="w-mine">Account</label>
+        <select id="w-mine"></select>
+        <button type="button" class="ghost" id="w-open">Open</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="w-main" hidden>
+    <section aria-labelledby="h-acct" class="w-acct">
+      <div>
+        <p class="cap gold">Your account</p>
+        <h2 id="h-acct" class="mono break w-addr"></h2>
+        <p class="dim" id="w-meta"></p>
+        <div class="row w-switch">
+          <span class="pill" id="w-agent-state">agent …</span>
+          <button type="button" class="ghost" id="w-agent-toggle">Switch the agent off</button>
+          <a href="/app" class="more">Give it rules in the chat</a>
+        </div>
+      </div>
+      <figure class="w-qr"><svg id="w-qr" viewBox="0 0 10 10" role="img" aria-label="QR code of the account address"></svg><figcaption class="mono dim">Receive on the fork</figcaption></figure>
+    </section>
+
+    <section aria-labelledby="h-bal">
+      <h2 id="h-bal">Balances</h2>
+      <div class="scroll"><table><thead><tr><th>Token</th><th>Amount</th><th>Value (fork pool)</th></tr></thead><tbody id="w-bal"></tbody></table></div>
+      <h3>Receive (fork faucet)</h3>
+      <p class="dim">On the fork the faucet writes balances into the fork state. On mainnet you would send to the address above.</p>
+      <div class="row"><button type="button" class="ghost" data-faucet="USDG:200">+200 USDG</button><button type="button" class="ghost" data-faucet="ETH:0.01">+0.01 ETH</button><button type="button" class="ghost" data-faucet="NVDA:0.5">+0.5 NVDA</button></div>
+    </section>
+
+    <section aria-labelledby="h-send">
+      <h2 id="h-send">Send</h2>
+      <p class="dim">Signed here with your next unused owner key. The relayer only pays the gas.</p>
+      <div class="row">
+        <div><label for="s-token">Token</label><select id="s-token"></select></div>
+        <div><label for="s-amt">Amount</label><input id="s-amt" inputmode="decimal" placeholder="10"></div>
+        <div class="wide"><label for="s-to">To address</label><input id="s-to" spellcheck="false" placeholder="0x…"></div>
+        <button type="button" id="s-go">Sign and send</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-swap">
+      <h2 id="h-swap">Swap</h2>
+      <p class="dim">Through the pool your policy pins for that token, with the same slippage floor and caps the agent has. Checked on-chain.</p>
+      <div class="row">
+        <div><label for="x-side">Side</label><select id="x-side"><option value="buy">Buy with USDG</option><option value="sell">Sell for USDG</option></select></div>
+        <div><label for="x-sym">Token</label><select id="x-sym"></select></div>
+        <div><label for="x-usd">Amount (USD)</label><input id="x-usd" inputmode="decimal" placeholder="25"></div>
+        <button type="button" id="x-go">Sign and swap</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-boat" class="lifeboat">
+      <h2 id="h-boat">Lifeboat</h2>
+      <p>Move your stock tokens out of an ordinary ECDSA wallet into this account. On Q-Day an ECDSA wallet whose public key is on chain can be emptied; this account cannot be moved without your hash signature.</p>
+      <div class="row"><button type="button" id="b-connect">Connect a wallet</button><span id="b-conn" class="dim mono" aria-live="polite">Uses the wallet in your browser (EIP-1193), on the fork network.</span></div>
+      <div id="b-pick" hidden>
+        <div class="scroll"><table><thead><tr><th><span class="sr-only">Move</span></th><th>Token</th><th>In the ECDSA wallet</th><th>Value</th></tr></thead><tbody id="b-rows"></tbody></table></div>
+        <div class="row"><button type="button" id="b-move">Move the selected tokens</button></div>
+      </div>
+      <div class="w-grid two" id="b-view" hidden>
+        <div class="w-card exposed"><p class="cap">ECDSA wallet</p><p class="big num" id="b-exp">…</p><p class="dim" id="b-exp-note"></p></div>
+        <div class="w-card protected"><p class="cap gold">This account (WOTS+)</p><p class="big num" id="b-prot">…</p><p class="dim">moves only on your hash signature</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-keys">
+      <h2 id="h-keys">Keys</h2>
+      <div class="w-grid two">
+        <div class="w-card"><p class="cap">Owner key (yours)</p><div id="k-owner"></div><button type="button" class="ghost" id="k-rotate">Rotate my owner key tree</button><p class="dim small">Makes a new 64-key tree here and signs the switch with one key of the old tree.</p></div>
+        <div class="w-card"><p class="cap">Agent key (server, encrypted)</p><div id="k-agent"></div><a href="/app/manual" class="more">Rotate the agent key in Manual mode</a></div>
+      </div>
+      <h3>Last signatures</h3>
+      <div class="scroll"><table><thead><tr><th>Fork time</th><th>What</th><th>Key</th><th>Leaf</th><th>Tx</th></tr></thead><tbody id="k-sigs"></tbody></table></div>
+      <h3>Backup</h3>
+      <p class="dim">Your owner seed is only in this browser. Download it encrypted with a passphrase (PBKDF2-SHA-256, 600,000 rounds, AES-256-GCM). Lose both the browser data and the file, and the account is gone.</p>
+      <div class="row"><div><label for="w-pass">Passphrase (12+ characters)</label><input type="password" id="w-pass" autocomplete="new-password"></div><button type="button" id="w-backup">Download encrypted backup</button></div>
+    </section>
+    <p id="w-status" class="note" aria-live="polite" hidden></p>
+  </div>
+
+  <section aria-labelledby="h-limits" class="w-limits">
+    <h2 id="h-limits">Honest limits</h2>
+    <ul>
+      <li>Gas is still paid by an ECDSA relayer. It cannot move your funds; it can refuse to relay, and then nothing happens.</li>
+      <li>One-time keys run out: 64 owner keys, 1,024 agent keys per tree. Rotate before they do.</li>
+      <li>Everything here runs on a local fork of {{chain}}. Mainnet is planned, after the owner deploys.</li>
+      <li>The contracts are tested (unit and fork tests) but not audited by a third party yet.</li>
+    </ul>
+  </section>
+</main>
+<!--@footer-->
+<script src="/vendor/qrcode/qrcode.js"></script>
+<script type="module" src="/js/wallet.js"></script>
+</body>
+</html>

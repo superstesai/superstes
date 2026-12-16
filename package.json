@@ -1,0 +1,28 @@
+{
+  "name": "superstes",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "node scripts/build-download.mjs && node scripts/build-web.mjs",
+    "test": "node --test \"test/*.test.mjs\" && npm --prefix cli test",
+    "forge": "cd contracts && forge test -vv",
+    "proxy": "node server/proxy.mjs",
+    "e2e": "node scripts/e2e-api.mjs",
+    "e2e:ui": "node scripts/e2e-ui.mjs",
+    "verify": "node scripts/verify-artifacts.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@noble/hashes": "^1.8.0",
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

@@ -1,0 +1,406 @@
+{
+ "chainId": 4663,
+ "source": "OBSIGN config/tokens.json + pools.json (V3 factory getPool scan), snapshot block 136953042 (2026-12-13T08:36:29.321Z); re-verified on the fork at every boot (code, getPool, liquidity)",
+ "quote": {
+  "symbol": "USDG",
+  "name": "Global Dollar",
+  "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "decimals": 6
+ },
+ "router": {
+  "name": "Uniswap SwapRouter02",
+  "address": "0xcaf681a66d020601342297493863e78c959e5cb2"
+ },
+ "v3Factory": "0x1f7d7550B1b028f7571E69A784071F0205FD2EfA",
+ "multicall3": "0xcA11bde05977b3631167028862bE2a173976CA11",
+ "exposureSymbols": [
+  "NVDA",
+  "TSLA",
+  "AAPL",
+  "AMZN",
+  "MSFT",
+  "META",
+  "GOOGL",
+  "SPY"
+ ],
+ "stocks": [
+  {
+   "symbol": "TSLA",
+   "name": "Tesla",
+   "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+   "decimals": 18,
+   "pool": "0xf4ACdAEEB7022862A763C9B1B885e11191c889E3",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 126665
+  },
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA",
+   "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+   "decimals": 18,
+   "pool": "0xd4EB21209C4D6093f80B5b84f5C45cc093EA14a3",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 153880
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple",
+   "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+   "decimals": 18,
+   "pool": "0xAae0d815EE56e4092a5E5C2911E676Fea50B2d6D",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 25693
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet",
+   "address": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3",
+   "decimals": 18,
+   "pool": "0x34D0dC122CF9A8Eb296fC5e0D3A233625D7d19b7",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 48829
+  },
+  {
+   "symbol": "AMZN",
+   "name": "Amazon",
+   "address": "0x12f190a9F9d7D37a250758b26824B97CE941bF54",
+   "decimals": 18,
+   "pool": "0x8AC92DA74AB5F3b1d024Dc1943Ad7e15Dc4179Ef",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 238331
+  },
+  {
+   "symbol": "META",
+   "name": "Meta",
+   "address": "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35",
+   "decimals": 18,
+   "pool": "0xBFEB2e8aDC8AD18878cB4c625e24030B9671E44D",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 94992
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft",
+   "address": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+   "decimals": 18,
+   "pool": "0xeb60bCD1D920ad6E102690CCFC6fB488899E1510",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 114058
+  },
+  {
+   "symbol": "AMD",
+   "name": "AMD",
+   "address": "0x86923f96303D656E4aa86D9d42D1e57ad2023fdC",
+   "decimals": 18,
+   "pool": "0x48D284A2A4d3DC1b3Da08231Fe44317e7e7Aa51f",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 51088
+  },
+  {
+   "symbol": "COIN",
+   "name": "Coinbase",
+   "address": "0x6330D8C3178a418788dF01a47479c0ce7CCF450b",
+   "decimals": 18,
+   "pool": "0x3a6eC0aa6C702323414d449B5F60f4B742A82dED",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 15975
+  },
+  {
+   "symbol": "MSTR",
+   "name": "Strategy",
+   "address": "0xec262a75e413fAfD0dF80480274532C79D42da09",
+   "decimals": 18,
+   "pool": "0x17578C0e0D15da44f31677263114F71aE76653EA",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 9794
+  },
+  {
+   "symbol": "PLTR",
+   "name": "Palantir",
+   "address": "0x894E1EC2D74FFE5AEF8Dc8A9e84686acCB964F2A",
+   "decimals": 18,
+   "pool": "0x851680416A4f4E1c463d45171d61ACDdBc8554c0",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 36875
+  },
+  {
+   "symbol": "SPY",
+   "name": "S&P 500 ETF",
+   "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+   "decimals": 18,
+   "pool": "0xa7Bb1AC63BBaB0C44316E6c8C455213441689167",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 12586
+  },
+  {
+   "symbol": "DELL",
+   "name": "Dell",
+   "address": "0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd",
+   "decimals": 18,
+   "pool": "0xc30c89cB7815A1488b7998D15eEC73961707Fc5a",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 29261
+  },
+  {
+   "symbol": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing",
+   "address": "0x58ffe4a942d3885baa22d7520691f611ef09e7aa",
+   "decimals": 18,
+   "pool": "0x07e8Ea83D4C1340774c8965125e26e12bf943bf1",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 7207
+  },
+  {
+   "symbol": "GME",
+   "name": "GameStop",
+   "address": "0x1b0e319c6a659f002271b69db8a7df2f911c153e",
+   "decimals": 18,
+   "pool": "0xE9713f453aDB9245B19559790c96F470a18F2fDF",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 36947
+  },
+  {
+   "symbol": "COST",
+   "name": "Costco",
+   "address": "0x4ea005168d7f09a7a0ba9d1def21a479950e44c2",
+   "decimals": 18,
+   "pool": "0x0a2121A50A09eD0796ae81F9c53fF9398355a398",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 25820
+  },
+  {
+   "symbol": "AVGO",
+   "name": "Broadcom",
+   "address": "0x156e175dd063a8ce274c50654ef40e0032b3fbcf",
+   "decimals": 18,
+   "pool": "0x5B7C404f1d7d77F9f3885aB13d7764F8a173028c",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 119416
+  },
+  {
+   "symbol": "NFLX",
+   "name": "Netflix",
+   "address": "0xe0444ef8bf4ed74f74fd73686e2ddf4c1c5591e8",
+   "decimals": 18,
+   "pool": "0x59895C0302F41aEaa129D2fa2442CEc01E7eF45E",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 31877
+  },
+  {
+   "symbol": "NU",
+   "name": "Nu",
+   "address": "0x408c14038a04f7bd235329e26d2bf569ee20e250",
+   "decimals": 18,
+   "pool": "0xb6d047637151f6De1d02028acdd187Aa9cb7AFE3",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 21447
+  },
+  {
+   "symbol": "LLY",
+   "name": "Eli Lilly",
+   "address": "0x8005d266423c7ea827372c9c864491e5786600ea",
+   "decimals": 18,
+   "pool": "0xF4274130137eeE20bAD928B593d992716516CEB9",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 62236
+  },
+  {
+   "symbol": "TTWO",
+   "name": "Take-Two Interactive Software",
+   "address": "0x5e81213613b6b86eab4c6c50d718d34359459786",
+   "decimals": 18,
+   "pool": "0xD9Ab4b7fAe6DC2f7020134Ec744A8F53Ef3E5E24",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 90127
+  },
+  {
+   "symbol": "RDDT",
+   "name": "Reddit",
+   "address": "0x05b37fb53a299a1b874a619e1c4c404d52c36f4c",
+   "decimals": 18,
+   "pool": "0xa8744E76aED23B05F0126335E7BD38f7935D19fe",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 66192
+  },
+  {
+   "symbol": "RBLX",
+   "name": "Roblox",
+   "address": "0xf0c4bf4c582cb3836e98394b1d4e7b7281101be8",
+   "decimals": 18,
+   "pool": "0x2ef5945cd5664876b6481FdacFaA2942995a4DA8",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 35619
+  },
+  {
+   "symbol": "QQQ",
+   "name": "Invesco QQQ",
+   "address": "0xd5f3879160bc7c32ebb4dc785f8a4f505888de68",
+   "decimals": 18,
+   "pool": "0xD60A5d14dB690B7Afad71F76B108071D7175597d",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 146049
+  },
+  {
+   "symbol": "SPCX",
+   "name": "Space Exploration Technologies",
+   "address": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+   "decimals": 18,
+   "pool": "0xEb07d9587eFD1778dFb9c385Ec43EF6d5F9fE401",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 569526
+  },
+  {
+   "symbol": "SGOV",
+   "name": "iShares 0-3 Month Treasury Bond",
+   "address": "0x92fd66527192e3e61d4ddd13322aa222de86f9b5",
+   "decimals": 18,
+   "pool": "0xfAb520051f96F4D2a32c22B6a3dD7fFfdf231bFe",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 191766
+  },
+  {
+   "symbol": "SLV",
+   "name": "iShares Silver Trust",
+   "address": "0x411efb0e7f985935daec3d4c3ebaea0d0ad7d89f",
+   "decimals": 18,
+   "pool": "0x8cB787e6c315D464775289BaD00FDD67d53Ecb3D",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 38036
+  },
+  {
+   "symbol": "MU",
+   "name": "Micron Technology",
+   "address": "0xff080c8ce2e5feadaca0da81314ae59d232d4afd",
+   "decimals": 18,
+   "pool": "0xd057B1Bc54917855BBee58eAd58647f47caB35E5",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 277184
+  },
+  {
+   "symbol": "USO",
+   "name": "United States Oil Fund",
+   "address": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344",
+   "decimals": 18,
+   "pool": "0x02175608F1b5E6b5ed221cCFdC7Be197D111D915",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 298626
+  },
+  {
+   "symbol": "INTC",
+   "name": "Intel",
+   "address": "0xc72b96e0e48ecd4dc75e1e45396e26300bc39681",
+   "decimals": 18,
+   "pool": "0x2e5a92f5013a64661A49312111be2e8aBd33F56a",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 30772
+  },
+  {
+   "symbol": "SNDK",
+   "name": "Sandisk",
+   "address": "0xb90a19ff0af67f7779aff50a882a9cff42446400",
+   "decimals": 18,
+   "pool": "0xA1e1C9519cD5ae47e9A935645E1A7b935b944559",
+   "fee": 10000,
+   "poolUsdgAtSnapshot": 6841
+  },
+  {
+   "symbol": "IBM",
+   "name": "IBM",
+   "address": "0x980dcf6766fa79f5cf0c4aadb3ab477ff15a9619",
+   "decimals": 18,
+   "pool": "0x8cD848ce18b829C5c769AFf27164078bB52e0E97",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 14668
+  },
+  {
+   "symbol": "MRNA",
+   "name": "Moderna",
+   "address": "0x43b07d15ce533bec5476d70c22a78a1b2b662155",
+   "decimals": 18,
+   "pool": "0xB40196272A6d2EB5edF6d93bc4DC39856AD95E0E",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 61239
+  },
+  {
+   "symbol": "NET",
+   "name": "Cloudflare, Inc. Class A common stock",
+   "address": "0x116f00968269b7bfbad4109ce591d6e74c0601d4",
+   "decimals": 18,
+   "pool": "0xA9Caebb1b2fB2b954F192572b309aEf1cAf6a330",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 7419
+  },
+  {
+   "symbol": "GLD",
+   "name": "SPDR Gold Trust",
+   "address": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e",
+   "decimals": 18,
+   "pool": "0x7A6A053eCCf1446A2633E05aA6D40D09381997ec",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 234142
+  },
+  {
+   "symbol": "AMC",
+   "name": "AMC Entertainment",
+   "address": "0x05a3d1cd21d0c88145e82600e62e7e496e0f222b",
+   "decimals": 18,
+   "pool": "0xaA34feA710a1A737840329051D81D3B0B7C564d5",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 67005
+  },
+  {
+   "symbol": "CRCL",
+   "name": "Circle Internet Group",
+   "address": "0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5",
+   "decimals": 18,
+   "pool": "0x654E4143e82a5824445Ade0824351C2A9ACD95a8",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 186083
+  },
+  {
+   "symbol": "SKHY",
+   "name": "SK hynix",
+   "address": "0x84cab63bc87912e71ad199ff14a0ba45de68fef8",
+   "decimals": 18,
+   "pool": "0x5F2a5025feb93a4C44DA4E3B37e4fD3Fb0ab5171",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 12462
+  },
+  {
+   "symbol": "BE",
+   "name": "Bloom Energy",
+   "address": "0x822cc93ffd030293e9842c30bbd678f530701867",
+   "decimals": 18,
+   "pool": "0x1baD145C8F06444E0dF81c28257cd20231Bd1f16",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 16336
+  },
+  {
+   "symbol": "MCD",
+   "name": "McDonald's",
+   "address": "0x2fdaa4604f10f4ae7f66fa48a174bcd25b1ece20",
+   "decimals": 18,
+   "pool": "0x2e97F9Ec9C6BAC972aB5BC1b8a1A7973B701dd97",
+   "fee": 3000,
+   "poolUsdgAtSnapshot": 27750
+  },
+  {
+   "symbol": "ANT",
+   "name": "Anthropic",
+   "address": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+   "decimals": 18,
+   "pool": "0x75aE79FD767A7cC410AB4EED13f8d3498e878d6A",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 740622
+  },
+  {
+   "symbol": "TTEQ",
+   "name": "T. Rowe Price Technology ETF",
+   "address": "0x80e10255a83b257f5a8674d363f547842aa53b8e",
+   "decimals": 18,
+   "pool": "0x59848647Aff854D7ea97A9FF955653dA178E8677",
+   "fee": 500,
+   "poolUsdgAtSnapshot": 19391
+  }
+ ]
+}

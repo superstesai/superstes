@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Q-Day exposure · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap">
+  <header class="page-head">
+    <div class="ph-text">
+      <p class="cap">Measured on {{chain}} mainnet</p>
+      <h1 class="marble">Q-Day exposure</h1>
+      
+    </div>
+    <figure class="panel" aria-hidden="true"><picture><source type="image/avif" srcset="/art/qday-900.avif"><source type="image/webp" srcset="/art/qday-900.webp"><img src="/art/qday-900.jpg" width="900" height="506" alt="" decoding="async"></picture><img class="seal" src="/art/mark-gold.svg" alt="" width="84" height="84"></figure>
+  </header>
+  <p class="lede">An ECDSA account reveals its public key the first time it signs a transaction. A quantum computer that can run Shor's algorithm at scale could turn that public key into the private key. This page measures how much of the stock-token value held by large recent holders on {{chain}} sits in such accounts today.</p>
+  <p class="big num"><span id="e-share">…</span></p>
+  <p id="e-line" class="dim"></p>
+  <div class="scroll"><table><thead><tr><th>Token</th><th>Sampled holders</th><th>Contracts</th><th>Personal (ECDSA)</th><th>Key exposed</th><th>Exposed value</th><th>Sampled value</th><th>Price</th><th>Blocks read</th></tr></thead><tbody id="e-rows"></tbody></table></div>
+  <h2>Method</h2>
+  <dl id="e-method"></dl>
+  <p class="note">This is a sample of the largest recent holders, not every holder. Aggregates only: no address is stored or shown, and there is no address lookup on this site. Contracts (pools, vaults, smart accounts) are counted apart: they have no private key of their own, but many are controlled by ECDSA keys.</p>
+</main>
+<!--@footer-->
+<script type="module" src="/js/exposure.js"></script>
+</body>
+</html>

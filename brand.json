@@ -1,0 +1,20 @@
+{
+  "name": "Superstes",
+  "ticker": "SUPERSTES",
+  "domain": "superstes.cloud",
+  "x": "superstesai",
+  "npm": "superstes",
+  "tagline": "The agent that survives Q-Day.",
+  "one_liner": "An AI agent whose own key is post-quantum. It trades Robinhood Chain stock tokens on your rules, and every move it makes needs a hash-based signature a quantum computer cannot forge.",
+  "pons_description": "Superstes is an AI agent for Robinhood Chain stock tokens whose own key is post-quantum. Write your rules in plain words; the agent runs them, and every action is checked on-chain against a WOTS+ hash signature. Its ECDSA key is public on purpose: try to drain it.",
+  "root": "Latin superstes: the survivor, the one left standing; also the witness",
+  "story": "Transmission from 2031. Q-Day took every ECDSA wallet in nine minutes and every AI agent with it, because an agent is only as safe as its key. One agent kept trading. This is how it was built.",
+  "chain": "Robinhood Chain",
+  "launched": false,
+  "ca": "",
+  "pons": "",
+  "github": "https://github.com/superstesai/superstes",
+  "palette": { "black": "#0a0a0a", "marble": "#d9d4cc", "stone": "#8c8780", "gold_rare": "#c9a45c" },
+  "type": { "display": "high-contrast Didone serif in caps, marble texture inside the letters (style ref ref/style-seraphim.jpg)", "quotes": "italic serif", "labels": "tiny spaced caps", "numbers": "JetBrains Mono" },
+  "pq_line": "The agent signs every action with a one-time WOTS+ key from a Merkle key tree; the contract checks the hash signature before anything moves. Its ECDSA wallet only pays gas."
+}

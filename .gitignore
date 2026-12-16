@@ -1,0 +1,56 @@
+# dependencies and builds
+node_modules/
+web-launched/
+web-launched.next/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+cli/*.tgz
+*.tgz
+
+# secrets: passphrase, LLM keys, ADMIN_HASH / SESSION_SECRET live in .env
+.env
+.env.*
+!.env.example
+ADMIN-PASSWORD*.txt
+
+# runtime data: encrypted key files, key trees, accounts, journal, anvil and admin state, caches, logs
+data/
+*.key.json
+superstes-key-*.json
+superstes-owner-*.json
+anvil-state*
+*.anvil.json
+cache/
+out/
+*.log
+
+# local reference copies and build tooling (kept locally, not published)
+ref-pfrost/
+BRIEF.md
+LOG.md
+run-all.ps1
+run-build.cmd
+.DS_Store
+Thumbs.db
+
+# built by scripts/build-download.mjs (npm run build)
+web/download/
+.run/
+
+# deploy: production secrets and the packed bundle stay local
+deploy/site.env*
+deploy/*.tgz
+.pack/
+
+# internal (not published)
+BRIEF*.md
+LOG*.md
+run-*.ps1
+ART-PROMPTS.md
+LARP-AUDIT.md
+REPORT.md
+kit/
+shots/
+ref/
+deploy/

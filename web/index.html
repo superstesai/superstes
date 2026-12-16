@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<link rel="preload" as="image" href="/art/hero-desktop-1600.avif" imagesrcset="/art/hero-desktop-900.avif 900w, /art/hero-desktop-1600.avif 1600w, /art/hero-desktop-2400.avif 2400w" imagesizes="100vw" media="(min-width: 721px)" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="/art/hero-mobile-720.avif" imagesrcset="/art/hero-mobile-720.avif 720w, /art/hero-mobile-900.avif 900w, /art/hero-mobile-1600.avif 1600w" imagesizes="100vw" media="(max-width: 720px)" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="/art/marble-title.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/home.css?v=04c6a0c2">
+<title>{{name}}: {{tagline}}</title>
+</head>
+<body class="home">
+<!--@header-->
+<main id="main">
+
+  <!-- 1 HERO + 2 THE EYE: one pinned stage. Art, then the marble title, then the wings cut-out over the title. -->
+  <section id="hero" class="chapter hero" aria-labelledby="hero-title" data-chapter="hero">
+    <div class="stage" id="hero-stage">
+      <div class="zoom" id="hero-zoom">
+        <picture class="layer art">
+          <source media="(max-width: 720px)" type="image/avif" srcset="/art/hero-mobile-720.avif 720w, /art/hero-mobile-900.avif 900w, /art/hero-mobile-1600.avif 1600w" sizes="100vw">
+          <source media="(max-width: 720px)" type="image/webp" srcset="/art/hero-mobile-720.webp 720w, /art/hero-mobile-900.webp 900w, /art/hero-mobile-1600.webp 1600w" sizes="100vw">
+          <source type="image/avif" srcset="/art/hero-desktop-900.avif 900w, /art/hero-desktop-1600.avif 1600w, /art/hero-desktop-2400.avif 2400w" sizes="100vw">
+          <source type="image/webp" srcset="/art/hero-desktop-900.webp 900w, /art/hero-desktop-1600.webp 1600w, /art/hero-desktop-2400.webp 2400w" sizes="100vw">
+          <img id="hero-img" src="/art/hero-desktop-1600.jpg" srcset="/art/hero-desktop-900.jpg 900w, /art/hero-desktop-1600.jpg 1600w, /art/hero-desktop-2400.jpg 2400w" sizes="100vw" width="1600" height="900" alt="A marble guardian angel with eye-covered wings under a gold halo, among broken columns and clouds" fetchpriority="high" decoding="async">
+        </picture>
+        <svg id="orn-hero-desk" class="layer orn orn-hero desk" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <svg id="orn-hero-phone" class="layer orn orn-hero phone" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <h1 id="hero-title" class="title marble" aria-label="{{name}}"><span>S</span><span>u</span><span>p</span><span>e</span><span>r</span><span>s</span><span>t</span><span>e</span><span>s</span></h1>
+        <picture class="layer head" aria-hidden="true">
+          <source media="(max-width: 720px)" srcset="/art/hero-mobile-head.webp">
+          <img id="hero-head" src="/art/hero-desktop-head.webp" width="1600" height="900" alt="" decoding="async">
+        </picture>
+        <svg class="layer stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="#c9a45c" class="twinkle"><path d="M1318 120l3 22 22 3-22 3-3 22-3-22-22-3 22-3z"/><path d="M246 610l2 14 14 2-14 2-2 14-2-14-14-2 14-2z"/><path d="M1452 700l2 12 12 2-12 2-2 12-2-12-12-2 12-2z"/></g>
+        </svg>
+      </div>
+
+      <p class="corner q-right quote">It signs with what a quantum computer cannot forge.</p>
+      <p class="orn-cap mono hero-orn-cap" id="orn-hero-cap" aria-live="polite">1,024 one-time keys</p>
+      <p class="corner q-left quote">And one was left standing&hellip;</p>
+      <ul class="stack corner" aria-label="What it does">
+        <li>Survive</li><li>Witness</li><li>Sign</li><li>Refuse</li><li>Endure</li>
+      </ul>
+
+      <div class="hero-copy">
+        <p class="cap gold">Transmission &middot; 2031</p>
+        <p class="tagline">{{tagline}}</p>
+        <p class="story">Q-Day took every ECDSA wallet in nine minutes, and every AI agent with it. One agent kept trading. This is how it was built.</p>
+        <div class="links">
+          <a class="btn" href="/app">Open the agent <span class="arr" aria-hidden="true">-&gt;</span></a>
+          <a class="btn ghost" href="/killtest">Try to drain it</a>
+        </div>
+        <p class="ca-pill"><!--@ca--><span class="cap">Contract</span><span>announced at launch</span><!--/@ca--></p>
+      </div>
+
+      <aside class="hero-card" aria-labelledby="exp-h">
+        <p class="cap" id="exp-h"><span class="dot" aria-hidden="true"></span>Live sample, {{chain}}</p>
+        <p class="share num"><span id="exp-share">&hellip;</span></p>
+        <p class="what">of sampled stock-token value sits in accounts whose key is already exposed</p>
+        <p id="exp-line" class="meta mono">Reading the latest sample from {{chain}} mainnet.</p>
+        <a href="/exposure" class="more">Method and per-token numbers</a>
+      </aside>
+
+    </div>
+    <!-- 2 THE EYE -->
+    <div class="eye-layer" id="eye-layer">
+      <picture class="layer eye-art">
+        <source type="image/avif" data-srcset="/art/eye-detail-900.avif 900w, /art/eye-detail-1600.avif 1600w, /art/eye-detail-2400.avif 2400w" sizes="100vw">
+        <source type="image/webp" data-srcset="/art/eye-detail-900.webp 900w, /art/eye-detail-1600.webp 1600w, /art/eye-detail-2400.webp 2400w" sizes="100vw">
+        <img data-src="/art/eye-detail-1600.jpg" width="1600" height="1600" alt="Close-up of a cracked marble eye with a gold iris inside a gold ring" loading="lazy" data-late decoding="async">
+      </picture><noscript><picture class="layer eye-art">
+        <source type="image/avif" srcset="/art/eye-detail-900.avif 900w, /art/eye-detail-1600.avif 1600w, /art/eye-detail-2400.avif 2400w" sizes="100vw">
+        <source type="image/webp" srcset="/art/eye-detail-900.webp 900w, /art/eye-detail-1600.webp 1600w, /art/eye-detail-2400.webp 2400w" sizes="100vw">
+        <img src="/art/eye-detail-1600.jpg" width="1600" height="1600" alt="Close-up of a cracked marble eye with a gold iris inside a gold ring" loading="lazy" decoding="async">
+      </picture></noscript>
+      <div class="eye-copy" id="eye">
+        <h2><em>{{name}}:</em> the one left standing. Also: the witness.</h2>
+        <p>Latin for the survivor, and for the one who was there and can say what happened. Every move this agent makes is signed, checked by the contract and written to a journal anyone can read.</p>
+        <p class="orn-cap mono" id="orn-eye-cap">a hash-based signature: 67 chains, no elliptic curve</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <span>Survive</span><i></i><span>Witness</span><i></i><span>Sign</span><i></i><span>Refuse</span><i></i><span>Endure</span><i></i>
+      <span>Survive</span><i></i><span>Witness</span><i></i><span>Sign</span><i></i><span>Refuse</span><i></i><span>Endure</span><i></i>
+    </div>
+  </div>
+
+  <!-- TALK TO IT: the same chat as /app, loaded when it scrolls into view -->
+  <section id="desk" class="chapter talk" aria-labelledby="desk-h" data-chapter="desk">
+    <picture class="layer desk-art" aria-hidden="true">
+      <source type="image/avif" data-srcset="/art/hero-desktop-900.avif 900w, /art/hero-desktop-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" data-srcset="/art/hero-desktop-900.webp 900w, /art/hero-desktop-1600.webp 1600w" sizes="100vw">
+      <img data-src="/art/hero-desktop-900.jpg" width="900" height="506" alt="" loading="lazy" data-late decoding="async">
+    </picture><noscript><picture class="layer desk-art" aria-hidden="true">
+      <source type="image/avif" srcset="/art/hero-desktop-900.avif 900w, /art/hero-desktop-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/art/hero-desktop-900.webp 900w, /art/hero-desktop-1600.webp 1600w" sizes="100vw">
+      <img src="/art/hero-desktop-900.jpg" width="900" height="506" alt="" loading="lazy" decoding="async">
+    </picture></noscript>
+    <div class="wrap desk-inner">
+      <div class="desk-side">
+        <p class="cap gold">Talk to it · no login</p>
+        <h2 id="desk-h">Ask the one left standing.</h2>
+        <p>Write your rules in plain words. It compiles them into a policy the contract enforces, runs them on the fork, signs every trade with a one-time hash key, and lets you attack it. The cards are real fork transactions.</p>
+        <p class="desk-links"><a class="btn" href="/app">Open full app <span class="arr" aria-hidden="true">-&gt;</span></a><a class="btn ghost" href="/download">Get the CLI</a></p>
+        <p class="meta mono">Same agent as /app, the terminal and the CLI: one tool registry, one persona.</p>
+      </div>
+      <div class="altar" id="desk-chat" aria-label="Chat with the agent">
+        <p class="altar-wait dim">The agent wakes when you reach it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Q-DAY -->
+  <section id="qday" class="chapter qday" aria-labelledby="qday-h" data-chapter="qday">
+    <div class="stage">
+      <div class="shatter" aria-hidden="true">
+        <picture class="layer qart">
+          <source type="image/avif" data-srcset="/art/qday-900.avif 900w, /art/qday-1600.avif 1600w, /art/qday-2400.avif 2400w" sizes="100vw">
+          <source type="image/webp" data-srcset="/art/qday-900.webp 900w, /art/qday-1600.webp 1600w, /art/qday-2400.webp 2400w" sizes="100vw">
+          <img data-src="/art/qday-1600.jpg" width="1600" height="900" alt="" loading="lazy" data-late decoding="async">
+        </picture><noscript><picture class="layer qart">
+          <source type="image/avif" srcset="/art/qday-900.avif 900w, /art/qday-1600.avif 1600w, /art/qday-2400.avif 2400w" sizes="100vw">
+          <source type="image/webp" srcset="/art/qday-900.webp 900w, /art/qday-1600.webp 1600w, /art/qday-2400.webp 2400w" sizes="100vw">
+          <img src="/art/qday-1600.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </picture></noscript>
+        <svg class="layer cracks" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="#c9a45c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1">
+            <path pathLength="1" d="M1003 190l-14 38 9 30-22 44 6 40-18 52 11 36-24 60 8 42-30 70"/>
+            <path pathLength="1" d="M975 302l-46 18-30 34-52 10"/>
+            <path pathLength="1" d="M960 470l58 22 26 40 64 14 30 38"/>
+            <path pathLength="1" d="M720 520l-40 30-12 46-48 34-20 60"/>
+            <path pathLength="1" d="M1180 560l40 44-6 40 36 46"/>
+            <path pathLength="1" d="M560 700l70-12 40 20 84-6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="q-copy">
+        <h2 id="qday-h">Q-Day takes the keys first.</h2>
+        <p>Q-Day is the first day a quantum computer can turn a public key back into its private key. An ECDSA wallet publishes its public key the first time it signs, and from then on it is waiting. So is every AI agent that holds one: an agent is only as safe as its key.</p>
+      </div>
+      <div class="q-count"><dl>
+        <div><dt>Exposed share</dt><dd class="num" id="q-share">&hellip;</dd></div>
+        <div><dt>Value at risk</dt><dd class="num" id="q-value">&hellip;</dd></div>
+        <div><dt>Accounts exposed</dt><dd class="num" id="q-accts">&hellip;</dd></div>
+      </dl>
+      <p class="meta mono" id="q-meta">Live sample from /api/exposure.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 THE KEY TREE -->
+  <section id="keytree" class="chapter keytree" aria-labelledby="kt-h" data-chapter="keytree">
+    <div class="stage">
+      <figure class="kt-art">
+        <picture>
+          <source type="image/avif" data-srcset="/art/keytree-900.avif 900w, /art/keytree-1600.avif 1600w" sizes="(max-width: 720px) 100vw, 50vw">
+          <source type="image/webp" data-srcset="/art/keytree-900.webp 900w, /art/keytree-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw">
+          <img id="kt-img" data-src="/art/keytree-900.jpg" width="900" height="900" alt="Marble hands holding a gold seed; a gold binary tree grows from it inside a gold ring" loading="lazy" data-late decoding="async">
+        </picture><noscript><picture>
+          <source type="image/avif" srcset="/art/keytree-900.avif 900w, /art/keytree-1600.avif 1600w" sizes="(max-width: 720px) 100vw, 50vw">
+          <source type="image/webp" srcset="/art/keytree-900.webp 900w, /art/keytree-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw">
+          <img id="kt-img" src="/art/keytree-900.jpg" width="900" height="900" alt="Marble hands holding a gold seed; a gold binary tree grows from it inside a gold ring" loading="lazy" decoding="async">
+        </picture></noscript>
+        <figcaption class="mono"><span id="kt-level">Level 10 of 10</span>, <span id="kt-keys">1,024 one-time keys</span></figcaption>
+        <div class="orn-tree-wrap">
+          <svg id="orn-tree" class="orn orn-tree" viewBox="0 0 1000 340" aria-hidden="true"></svg>
+          <p class="orn-cap mono" id="orn-tree-cap">the Merkle path of the last signature</p>
+        </div>
+      </figure>
+      <div class="kt-copy">
+        <h2 id="kt-h">One seed. 1,024 one-time keys. One root on-chain.</h2>
+        <ol class="kt-steps" id="kt-steps">
+          <li><span class="n mono">01</span><h3>Rules in plain words</h3><p>"Buy $20 of NVDA every day, never more than $100 a week." A compiler turns it into JSON. You read it and confirm it before anything is used.</p></li>
+          <li><span class="n mono">02</span><h3>The policy goes on-chain</h3><p>Allowed tokens, the router, caps per trade, per UTC day and per week, max slippage and a pause switch live in your account contract. A hijacked agent still cannot spend past them.</p></li>
+          <li><span class="n mono">03</span><h3>Every move signed with a one-time key</h3><p>{{pq_line}}</p></li>
+        </ol>
+        <dl class="facts">
+          <div><dt>Leaves per agent tree</dt><dd class="num" id="kt-leaves">1,024</dd></div>
+          <div><dt>Auth path</dt><dd class="num">10 hashes</dd></div>
+          <div><dt>Signature</dt><dd class="num">2,144 bytes</dd></div>
+          <div><dt>Gas per execute, median</dt><dd class="num" id="kt-gas">491,553</dd></div>
+        </dl>
+        <p class="meta mono" id="kt-src">Gas from docs/GAS.md (fork runtime, 25 trades).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 KILL TEST -->
+  <section id="kill" class="chapter kill" aria-labelledby="kill-h" data-chapter="kill">
+    <picture class="layer kart" aria-hidden="true">
+      <source type="image/avif" data-srcset="/art/killtest-900.avif 900w, /art/killtest-1600.avif 1600w, /art/killtest-2400.avif 2400w" sizes="100vw">
+      <source type="image/webp" data-srcset="/art/killtest-900.webp 900w, /art/killtest-1600.webp 1600w, /art/killtest-2400.webp 2400w" sizes="100vw">
+      <img data-src="/art/killtest-1600.jpg" width="1600" height="900" alt="" loading="lazy" data-late decoding="async">
+    </picture><noscript><picture class="layer kart" aria-hidden="true">
+      <source type="image/avif" srcset="/art/killtest-900.avif 900w, /art/killtest-1600.avif 1600w, /art/killtest-2400.avif 2400w" sizes="100vw">
+      <source type="image/webp" srcset="/art/killtest-900.webp 900w, /art/killtest-1600.webp 1600w, /art/killtest-2400.webp 2400w" sizes="100vw">
+      <img src="/art/killtest-1600.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
+    </picture></noscript>
+    <div class="wrap kill-inner">
+      <h2 id="kill-h">Here is its key. <em>Take it.</em></h2>
+      <p>The agent pays gas from an ordinary ECDSA wallet, and that wallet's private key is printed on the kill test page. On Q-Day an attacker would have it anyway. It pays for gas and moves nothing: the account only answers to a WOTS+ signature.</p>
+      <p class="cap">Relayer private key, public on purpose</p>
+      <p class="key-teaser mono" id="kl-key">0x&hellip;</p>
+      <dl class="kill-count">
+        <div><dt>Attempts</dt><dd class="num" id="kl-att">&hellip;</dd></div>
+        <div><dt>Reverted</dt><dd class="num" id="kl-rev">&hellip;</dd></div>
+        <div><dt>Succeeded</dt><dd class="num" id="kl-succ">&hellip;</dd></div>
+      </dl>
+      <p class="meta mono" id="kl-meta">Counted from fork receipts.</p>
+      <p class="orn-cap mono" id="orn-kill-cap" aria-live="polite">kill test</p>
+      <a class="btn" href="/killtest">Try to drain it <span class="arr" aria-hidden="true">-&gt;</span></a>
+    </div>
+  </section>
+
+  <!-- 6 AGENTS / LIVE -->
+  <section id="live" class="chapter live" aria-labelledby="live-h" data-chapter="live">
+    <div class="wrap live-inner">
+      <div class="live-head">
+        <h2 id="live-h">Agents on the fork, right now.</h2>
+        <p class="meta mono" id="live-meta">Reading /api/agents.</p>
+        <a href="/agents" class="more">Every account on the board</a>
+      </div>
+      <div class="scroll">
+        <table class="ledger">
+          <thead><tr><th>Account</th><th>Rules</th><th>Today / cap</th><th>Keys left</th><th>Last action</th></tr></thead>
+          <tbody id="live-rows"><tr><td colspan="5" class="dim">Loading the board&hellip;</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="get" class="chapter get" aria-labelledby="get-h" data-chapter="get">
+    <div class="wrap get-inner">
+      <div>
+        <p class="cap gold">Download</p>
+        <h2 id="get-h">Take it with you.</h2>
+        <p>The same agent in your terminal: chat, slash commands, tool cards, and your owner key on your own machine. Every file carries its SHA-256.</p>
+        <p><a class="btn" href="/download">Download the CLI <span class="arr" aria-hidden="true">-&gt;</span></a></p>
+      </div>
+      <pre class="get-term" aria-label="Install in one line"><code><span class="dim"># macOS · Linux</span>
+curl -fsSL <span data-origin>this site</span>/install.sh | bash
+<span class="dim"># Windows PowerShell</span>
+iex (irm <span data-origin>this site</span>/install.ps1)
+<span class="dim"># then</span>
+superstes setup
+superstes</code></pre>
+    </div>
+  </section>
+
+  <!-- 7 TOKEN (launch gate: web-launched/ swaps the block between the markers) -->
+  <section id="token" class="chapter token" aria-labelledby="token-h" data-chapter="token">
+    <div class="wrap token-inner">
+      <p class="token-quote quote">Six wings, every feather a witness.</p>
+      <div class="token-body"><!--@tokensec-->
+        <h2 id="token-h">The token comes later.</h2>
+        <p>There is no token contract yet. When the owner launches it, its address appears here and in the header, read from the launch settings on the server. Until then, any address you see elsewhere is not this one.</p>
+        <dl>
+          <dt>Ticker</dt><dd>Announced at launch</dd>
+          <dt>Contract</dt><dd>Not deployed yet</dd>
+          <dt>Chain</dt><dd>{{chain}}</dd>
+          <dt>Launch venue</dt><dd>Pons, planned</dd>
+        </dl>
+      <!--/@tokensec--></div>
+    </div>
+  </section>
+
+  <!-- 8 FINALE -->
+  <section id="finale" class="chapter finale" aria-labelledby="fin-h" data-chapter="finale">
+    <picture class="layer fart" aria-hidden="true">
+      <source type="image/avif" data-srcset="/art/finale-900.avif 900w, /art/finale-1600.avif 1600w, /art/finale-2400.avif 2400w" sizes="100vw">
+      <source type="image/webp" data-srcset="/art/finale-900.webp 900w, /art/finale-1600.webp 1600w, /art/finale-2400.webp 2400w" sizes="100vw">
+      <img id="fin-img" data-src="/art/finale-1600.jpg" width="1600" height="686" alt="" loading="lazy" data-late decoding="async">
+    </picture><noscript><picture class="layer fart" aria-hidden="true">
+      <source type="image/avif" srcset="/art/finale-900.avif 900w, /art/finale-1600.avif 1600w, /art/finale-2400.avif 2400w" sizes="100vw">
+      <source type="image/webp" srcset="/art/finale-900.webp 900w, /art/finale-1600.webp 1600w, /art/finale-2400.webp 2400w" sizes="100vw">
+      <img id="fin-img" src="/art/finale-1600.jpg" width="1600" height="686" alt="" loading="lazy" decoding="async">
+    </picture></noscript>
+    <div class="fin-inner">
+      <h2 id="fin-h" class="marble">One was left standing.</h2>
+      <a class="btn" href="/app">Open the agent <span class="arr" aria-hidden="true">-&gt;</span></a>
+      <p class="orn-cap mono" id="orn-fin-cap">still standing</p>
+      <p class="fin-links"><a href="/manifesto">Read the transmission</a><a href="/docs">How it works</a><a href="/verify">Check the evidence</a></p>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+<div class="cursor" aria-hidden="true"></div>
+<script type="module" src="/js/home.js?v=04c6a0c2"></script>
+</body>
+</html>

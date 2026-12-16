@@ -1,0 +1,35 @@
+{
+  "name": "superstes",
+  "version": "0.2.0",
+  "description": "Superstes: a terminal AI agent with a post-quantum wallet for Robinhood Chain stock tokens. Chat TUI, WOTS+ key trees, rule compiler, fork demo, kill test, Q-Day exposure.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "superstes": "bin/superstes.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@anthropic-ai/sdk": "^1.21.0"
+  },
+  "keywords": [
+    "post-quantum",
+    "wots",
+    "hash-based-signatures",
+    "robinhood-chain",
+    "ai-agent",
+    "terminal-agent",
+    "cli-agent"
+  ]
+}

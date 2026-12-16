@@ -1,0 +1,28 @@
+{
+ "at": "2026-12-16T07:18:08.122Z",
+ "node": "v24.21.0",
+ "forge": "forge Version: 1.10.1",
+ "forkRpc": "http://127.0.0.1:5522 (read-only proxy of the Robinhood Chain mainnet RPC)",
+ "results": [
+  {
+   "file": "forge-unit.txt",
+   "exit": 0,
+   "seconds": 2.061
+  },
+  {
+   "file": "forge-fork.txt",
+   "exit": 0,
+   "seconds": 49.493
+  },
+  {
+   "file": "gas.txt",
+   "exit": 0,
+   "seconds": 0.935
+  },
+  {
+   "file": "npm-test.txt",
+   "exit": 0,
+   "seconds": 3.431
+  }
+ ]
+}

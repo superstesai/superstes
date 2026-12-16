@@ -1,0 +1,70 @@
+$ npm test
+
+> superstes@0.1.0 test
+> node --test "test/*.test.mjs" && npm --prefix cli test
+
+✔ intent router: the five suggestion chips (8.2409ms)
+✔ intent router: common phrasings (1.7359ms)
+✔ intent router replies only use numbers from tool results (0.4583ms)
+✔ terminal parser: whitelist, typed args, quotes (0.8811ms)
+✔ terminal: CLI line and Tab completion (0.605ms)
+✔ slash commands (0.715ms)
+✔ tool arguments are validated before any request (2.3788ms)
+✔ ANSI cards: frames, no overflow (22.3078ms)
+✔ one no-LLM chat turn streams text and cards (277.443ms)
+✔ AUDIT-2 L1/L2: protocol-relative links are not links; control characters never reach a terminal (2.5198ms)
+✔ contracts/artifacts match contracts/out (10.4616ms)
+✔ cli/lib copies match lib/ and brand.json (14.9204ms)
+✔ cli package: name from brand.json, files whitelist, bin, node >= 20 (0.9158ms)
+✔ seed encrypts and decrypts; wrong passphrase and tampering fail; no plaintext in the file (315.8482ms)
+✔ the brief's example compiles (7.4723ms)
+✔ several clauses, weekly sells, explicit caps and slippage (1.2248ms)
+✔ unknown tokens and nonsense become notes, not trades (0.2688ms)
+✔ validator refuses bad shapes (0.2515ms)
+✔ no key -> rules engine label; LLM config from env (0.531ms)
+✔ a failing LLM endpoint falls back to the rules engine and says so (26.5103ms)
+✔ thousands separators are grouping, not decimals (0.442ms)
+✔ a cap or stop joined with 'and' after a buy is not dropped (0.3609ms)
+✔ a second trade in the same clause is flagged, not silently lost (0.2802ms)
+✔ default slippage covers the pool fee; a slippage below the fee is an error (0.8005ms)
+✔ a stop naming two tokens protects both; English words are not tickers (0.3708ms)
+✔ 'twice a day' is flagged instead of compiled as daily (0.1608ms)
+✔ JS key tree matches the Solidity reference signer (59.7805ms)
+✔ sign -> pkHashFromSig -> auth path gives the root; tamper fails (175.4009ms)
+✔ digits + checksum (1.0012ms)
+✔ tree json round trip + tags (53.3209ms)
+✔ abi words (0.351ms)
+✔ policyHash matches the Solidity vector (test_policyHashVector) and needs one fee per token (0.5623ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 462.6872
+
+> superstes@0.2.0 test
+> node --test "test/*.test.mjs"
+
+✔ config: validation, owner-only file, engine choice (45.586ms)
+✔ memory: add, forget, clear, limits (9.2822ms)
+✔ slash commands in the CLI copy (0.6335ms)
+✔ chat on the rules engine (no LLM) and --json (686.2131ms)
+✔ fork commands validate before any request (93.5543ms)
+✔ setup with flags writes the config; doctor reports (341.2783ms)
+✔ interactive session (scripted): banner, slash commands, a turn, history file (263.1141ms)
+✔ --version and --help (172.044ms)
+✔ unknown command and option fail (182.827ms)
+✔ compile uses the rules engine without a key and prints the policy (88.9432ms)
+✔ keygen needs a passphrase, writes an encrypted file, never prints the seed, never overwrites (709.7164ms)
+✔ run and killtest without --fork say mainnet is planned and exit 2 (176.4657ms)
+✔ exposure and agents read the API (stub server) (387.2805ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1843.118

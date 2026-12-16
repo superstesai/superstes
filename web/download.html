@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<link rel="stylesheet" href="/css/agent.css">
+<title>Download the CLI · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap dl-page">
+  <header class="dl-head">
+    <img class="dl-mark" src="/art/mark.svg" alt="" width="48" height="48">
+    <p class="cap gold">Download · CLI and source</p>
+    <h1 class="marble">Take it with you.</h1>
+    <p class="aside">The same agent in your terminal: chat, slash commands, tool cards, your owner key on your machine. It talks to this site's fork of {{chain}}. Every file below has its SHA-256 next to it.</p>
+  </header>
+
+  <section class="dl-grid" aria-label="Files">
+    <article class="dl-card" id="dl-cli">
+      <p class="cap">The CLI · npm package</p>
+      <h2>superstes <span class="mono" data-f="version">…</span></h2>
+      <p>Interactive agent, <code>setup</code>, <code>chat</code>, <code>skills</code>, <code>memory</code>, <code>jobs</code>, <code>doctor</code>, the terminal's fork commands, key generation and the kill test. Node 20 or newer.</p>
+      <dl class="dl-meta">
+        <dt>File</dt><dd class="mono" data-f="cli-name">…</dd>
+        <dt>Size</dt><dd class="mono" data-f="cli-size">…</dd>
+        <dt>Built</dt><dd class="mono" data-f="built">…</dd>
+        <dt>SHA-256</dt><dd class="mono break" data-f="cli-sha">…</dd>
+      </dl>
+      <a class="btn gold-btn" data-f="cli-href" href="/download/checksums.txt" download>Download the CLI <span class="arr" aria-hidden="true">↓</span></a>
+    </article>
+    <article class="dl-card" id="dl-src">
+      <p class="cap">Source · this commit</p>
+      <h2>Repository <span class="mono" data-f="commit">…</span></h2>
+      <p>Tracked files at this commit: contracts and tests, server, site, CLI. Screenshots, the original art files and the style references are left out to keep it small.</p>
+      <dl class="dl-meta">
+        <dt>File</dt><dd class="mono" data-f="src-name">…</dd>
+        <dt>Size</dt><dd class="mono" data-f="src-size">…</dd>
+        <dt>SHA-256</dt><dd class="mono break" data-f="src-sha">…</dd>
+      </dl>
+      <a class="btn gold-btn" data-f="src-href" href="/download/checksums.txt" download>Download the source <span class="arr" aria-hidden="true">↓</span></a>
+      <p class="dim small" data-f="github"></p>
+    </article>
+  </section>
+  <p class="note" id="dl-missing" hidden>The files are not built on this server yet. In the repository: <code>npm run build</code>.</p>
+
+  <section aria-labelledby="h-one">
+    <h2 id="h-one">One line</h2>
+    <p>Downloads the tarball from this site, checks its SHA-256 against <a href="/download/checksums.txt">checksums.txt</a>, then runs <code>npm i -g</code>. Read the script first: <a href="/install.sh">install.sh</a> · <a href="/install.ps1">install.ps1</a>.</p>
+    <div class="cmd-list">
+      <div class="cmd"><span class="cap">macOS · Linux</span><code data-cmd="sh">curl -fsSL /install.sh | bash</code><button type="button" class="ghost" data-copy>Copy</button></div>
+      <div class="cmd"><span class="cap">Windows PowerShell</span><code data-cmd="ps">iex (irm /install.ps1)</code><button type="button" class="ghost" data-copy>Copy</button></div>
+      <div class="cmd off"><span class="cap">After publish</span><code>npx superstes</code><span class="pill">not on npm yet</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-quick">
+    <h2 id="h-quick">Quick start</h2>
+    <div class="os-tabs" role="tablist" aria-label="Operating system">
+      <button type="button" role="tab" id="t-win" aria-controls="p-win" aria-selected="true">Windows</button>
+      <button type="button" role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">macOS</button>
+      <button type="button" role="tab" id="t-lin" aria-controls="p-lin" aria-selected="false" tabindex="-1">Linux</button>
+    </div>
+    <div class="os-panel" role="tabpanel" id="p-win" aria-labelledby="t-win"><div class="code"><button type="button" class="copy" data-copy-code>Copy</button><pre><code data-q="win"></code></pre></div></div>
+    <div class="os-panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden><div class="code"><button type="button" class="copy" data-copy-code>Copy</button><pre><code data-q="mac"></code></pre></div></div>
+    <div class="os-panel" role="tabpanel" id="p-lin" aria-labelledby="t-lin" hidden><div class="code"><button type="button" class="copy" data-copy-code>Copy</button><pre><code data-q="lin"></code></pre></div></div>
+  </section>
+
+  <section aria-labelledby="h-verify">
+    <h2 id="h-verify">Verify the download</h2>
+    <p>Compare the hash you compute with the one on this page and in <a href="/download/checksums.txt">checksums.txt</a>. If they differ, do not install it.</p>
+    <div class="dl-two">
+      <div class="code"><button type="button" class="copy" data-copy-code>Copy</button><pre><code data-q="v-win"></code></pre></div>
+      <div class="code"><button type="button" class="copy" data-copy-code>Copy</button><pre><code data-q="v-nix"></code></pre></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-req">
+    <h2 id="h-req">Requirements and what runs where</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Piece</th><th>Needs</th><th>Runs on</th></tr></thead>
+      <tbody>
+        <tr><td>CLI</td><td class="num">Node &gt;= 20, npm</td><td>Your machine; talks to a site (this one by default after <code>superstes setup</code>)</td></tr>
+        <tr><td>Agent brain</td><td>Nothing (rules engine), or an Anthropic key, or any OpenAI-compatible URL</td><td>Your machine; the key stays in <code>~/.superstes/config.json</code></td></tr>
+        <tr><td>Owner key</td><td>A passphrase (12+ characters)</td><td>Your machine, encrypted in <code>~/.superstes/keys/</code></td></tr>
+        <tr><td>Site + fork</td><td class="num">Node &gt;= 20, Foundry (anvil)</td><td>Local fork of {{chain}}: <code>npm start</code> in the source</td></tr>
+        <tr><td>Contracts</td><td>Foundry (forge)</td><td><code>npm run forge</code> in the source</td></tr>
+        <tr><td>Mainnet</td><td>not deployed yet</td><td><span class="pill">Planned</span> after the owner deploys</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+<!--@footer-->
+<script type="module" src="/js/download.js"></script>
+</body>
+</html>

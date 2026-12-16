@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<link rel="stylesheet" href="/css/agent.css">
+<title>Talk to the agent · {{name}}</title>
+</head>
+<body class="app-page">
+<!--@header-->
+<main id="main" class="app-main">
+  <h1 class="sr-only">Talk to the {{name}} agent</h1>
+  <div class="app-bar">
+    <button type="button" class="ghost side-toggle" data-side-toggle aria-controls="chat-side" aria-expanded="false">Conversations</button>
+    <span class="cap dim">Fork of {{chain}} · no login</span>
+    <button type="button" class="ghost" id="dock-toggle" aria-controls="dock" aria-expanded="false">Terminal</button>
+  </div>
+  <div id="chat" class="chat-root"></div>
+  <section id="dock" class="dock" hidden aria-label="Terminal">
+    <div class="term-window compact">
+      <div class="term-chrome">
+        <span class="term-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">superstes · terminal</span>
+        <button type="button" class="ghost term-close" id="dock-close">Close</button>
+      </div>
+      <div class="term-tabs" role="tablist" aria-label="Terminal sessions" data-tabs><button type="button" class="term-add" data-add-tab aria-label="New session">+</button></div>
+      <div class="term-screens" data-screens></div>
+      <div class="term-foot"><span class="cap">CLI</span><code data-cli class="break"></code><button type="button" class="ghost" data-copy-cli hidden>Copy as CLI</button></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/app-chat.js"></script>
+</body>
+</html>

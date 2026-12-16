@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Kill test · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap">
+  <header class="page-head">
+    <div class="ph-text">
+      <p class="cap">Public key, on purpose</p>
+      <h1 class="marble">Kill test</h1>
+      
+    </div>
+    <figure class="panel" aria-hidden="true"><picture><source type="image/avif" srcset="/art/killtest-900.avif"><source type="image/webp" srcset="/art/killtest-900.webp"><img src="/art/killtest-900.jpg" width="900" height="506" alt="" decoding="async"></picture><img class="seal" src="/art/mark-gold.svg" alt="" width="84" height="84"></figure>
+  </header>
+  <p class="lede">This agent account sends its trades from an ordinary ECDSA wallet. Below is that wallet's private key. Take it. On Q-Day an attacker would have it anyway. The account moves money only on a WOTS+ hash signature from its own key tree, so the key gets you gas and nothing else.</p>
+  <p class="note warn">Fork only. This account exists on a local fork of {{chain}}. The key below controls nothing on mainnet. Mainnet version: <span id="mainnet">Planned: after the owner deploys</span>.</p>
+
+  <div class="grid">
+    <div class="card"><p class="cap">Account</p><p class="mono break" id="k-acct">…</p><p class="cap">Holds</p><p class="num" id="k-bal">…</p><p class="cap">Its rules</p><p id="k-rules" class="dim">…</p></div>
+    <div class="card"><p class="cap">Relayer ECDSA private key (public on purpose)</p><p class="key" id="k-key">…</p><p class="cap">Relayer address</p><p class="mono break" id="k-relayer">…</p></div>
+    <div class="card"><p class="cap">Attempts on the fork</p><p class="big num"><span id="k-rev">0</span><span class="dim"> / </span><span id="k-att">0</span></p><p class="dim">reverted / sent. Read from fork receipts. Succeeded: <span id="k-succ" class="num">0</span>.</p></div>
+  </div>
+
+  <h2>Try to drain it</h2>
+  <p>The server signs three real transactions with the key above and sends them to the fork: a token <code>transferFrom</code> out of the account, a <code>withdraw</code> of everything to the key holder, and an <code>execute</code> that swaps everything. You see what the fork answers.</p>
+  <button id="b-drain" class="danger">Try to drain it</button>
+
+  <h2>Forge or reuse a WOTS+ signature</h2>
+  <p>Signatures are public once used. Replay a real one from this agent's last trade, send a random one, or paste your own (67 words, a leaf index and an auth path of 10 words).</p>
+  <div class="row"><button id="b-reuse" class="ghost">Replay the last real signature</button><button id="b-random" class="ghost">Send a random forged signature</button></div>
+  <details><summary>Paste a signature</summary>
+    <label for="f-sig">Signature: JSON list of 67 hex words</label><textarea id="f-sig" spellcheck="false" placeholder='["0x…", …]'></textarea>
+    <div class="row"><div><label for="f-leaf">Leaf index</label><input id="f-leaf" inputmode="numeric" value="7"></div><div class="wide"><label for="f-path">Auth path: JSON list of hex words</label><input id="f-path" spellcheck="false" placeholder='["0x…", …]'></div><button id="b-paste" class="ghost">Send pasted signature</button></div>
+  </details>
+
+  <h2>Results</h2>
+  <div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Attempt</th><th>Fork result</th><th>Gas</th><th>Tx</th></tr></thead><tbody id="k-list"></tbody></table></div>
+</main>
+<!--@footer-->
+<script type="module" src="/js/killtest.js"></script>
+</body>
+</html>

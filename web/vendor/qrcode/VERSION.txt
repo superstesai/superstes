@@ -1,0 +1,1 @@
+qrcode-generator 1.4.4 (Kazuhiko Arase), MIT: the licence is in the header of qrcode.js. Vendored unmodified; only qrcode(type, level).addData().make().isDark() is used, drawn as SVG rects by web/js/wallet.js.

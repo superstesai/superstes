@@ -1,0 +1,1 @@
+xterm.js 5.5.0 (@xterm/xterm), @xterm/addon-fit 0.10.0 and @xterm/addon-canvas 0.7.0, MIT (LICENSE). Vendored unmodified except the sourceMappingURL comment line removed.

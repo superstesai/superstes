@@ -1,0 +1,197 @@
+/* Superstes: the Seraphim poster as a website (BRIEF-UI.md, ref/style-seraphim.jpg).
+   Black canvas, sepia marble art, antique gold ONLY in hairlines, stars, a few labels and focus. Didone caps with marble
+   inside the letters for display, the same Bodoni (optical size) for reading, JetBrains Mono for anything a chain or
+   the server measured. Hairlines instead of boxes, static grain, gold rails the full page height.
+   Every page reads its data from /api/* (docs/API.md); markup ids are the contract with web/js and scripts/e2e-ui.mjs. */
+@font-face { font-family: "Bodoni Moda"; src: url(/fonts/bodoni-moda.woff2) format("woff2-variations"), url(/fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(/fonts/bodoni-moda-italic.woff2) format("woff2-variations"), url(/fonts/bodoni-moda-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --black: #0a0a0a;
+  --black-2: #111110;
+  --marble: #d9d4cc;
+  --stone: #8c8780;
+  --gold: #c9a45c;
+  --ink: rgba(217, 212, 204, .96);
+  --ink-2: rgba(217, 212, 204, .72);
+  --line: rgba(217, 212, 204, .13);
+  --line-2: rgba(217, 212, 204, .24);
+  --gold-line: rgba(201, 164, 92, .34);
+  --gold-faint: rgba(201, 164, 92, .16);
+  --serif: "Bodoni Moda", "Bodoni 72", "Didot", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(.2, .75, .2, 1);
+  --rail: max(18px, 4vw);
+  --wide: 1240px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--black); }
+body {
+  margin: 0; min-height: 100dvh; background: var(--black); color: var(--ink); overflow-x: clip;
+  font: 400 18px/1.62 var(--serif); font-optical-sizing: auto; font-variation-settings: "opsz" 11;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+/* static grain + two gold rails running the full height of every page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .55;
+  background: url(/art/grain.png) 0 0 / 160px 160px repeat;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(var(--gold-line), var(--gold-line)) var(--rail) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--gold-line), var(--gold-line)) calc(100% - var(--rail)) 0 / 1px 100% no-repeat;
+}
+::selection { background: var(--gold); color: var(--black); }
+a { color: var(--ink); text-decoration-color: var(--gold-line); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .18s var(--ease), text-decoration-color .18s var(--ease); }
+a:hover { color: #fff; text-decoration-color: var(--gold); }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-weight: 500; line-height: 1.02; margin: 0 0 .5em; text-wrap: balance; font-variation-settings: "opsz" 96; }
+h1 { font-size: clamp(46px, 7.4vw, 104px); letter-spacing: -.02em; }
+h2 { font-size: clamp(32px, 4.4vw, 60px); letter-spacing: -.015em; margin-top: 1.5em; }
+h3 { font-size: 22px; letter-spacing: 0; font-variation-settings: "opsz" 28; }
+p { margin: 0 0 1em; max-width: 66ch; text-wrap: pretty; }
+em, i, .quote { font-style: italic; }
+code, .mono, .num { font-family: var(--mono); font-size: .8em; font-variation-settings: normal; }
+.num { font-variant-numeric: tabular-nums; }
+.dim { color: var(--stone); }
+.gold { color: var(--gold); }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 calc(var(--rail) + 22px); position: relative; z-index: 2; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 90; }
+.skip:focus { left: 12px; background: var(--marble); color: var(--black); padding: 6px 12px; }
+
+/* marble inside the letters (background-clip text), with a flat marble fallback */
+.marble {
+  color: var(--marble);
+  background: url(/art/marble-title.webp) 30% 40% / 900px auto, var(--marble);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* the ONE tracked-caps voice: labels, table heads, form labels, nav, buttons, the word stack */
+.cap, th, label, nav.main a, .btn, button, .stack li, dt, .pill, .title, .brand-word, .wordmark, .tc-k, .meter-l, .msg.agent .sig {
+  text-transform: uppercase; letter-spacing: .22em; font-size: 11px; font-weight: 500; line-height: 1.4;
+  font-family: var(--serif); font-variation-settings: "opsz" 11;
+}
+.cap.gold { color: var(--gold); }
+
+/* ------------------------------------------------------------------ header */
+header.site { position: relative; z-index: 20; }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding-top: 20px; padding-bottom: 18px; max-width: none; }
+header.site .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+header.site .brand img { width: 22px; height: 22px; }
+.brand-word { font-size: 15px; letter-spacing: .34em; font-weight: 600; color: var(--ink); }
+nav.main { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+nav.main a { text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 1px solid transparent; }
+nav.main a[aria-current="page"], nav.main a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+.token-strip { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font: 12px/1.4 var(--mono); color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 10px; }
+.token-strip a { color: var(--gold); }
+
+main { padding: 34px 0 96px; position: relative; z-index: 2; }
+
+/* ------------------------------------------------------------------ inner page head: label, marble title, italic note,
+   and a tall art panel with the keytree mark on it (no WebGL on inner pages) */
+.page-head { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px 56px; align-items: end; padding: 26px 0 40px; margin-bottom: 44px; border-bottom: 1px solid var(--gold-line); }
+.page-head .cap { color: var(--gold); margin: 0 0 20px; }
+.page-head h1 { margin: 0; }
+.page-head .aside { font-style: italic; color: var(--ink-2); font-size: 19px; max-width: 60ch; margin: 22px 0 0; }
+.panel { position: relative; margin: 0; height: 300px; overflow: hidden; border: 1px solid var(--gold-faint); background: var(--black-2); }
+.panel picture img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85); }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, 0) 45%, rgba(10, 10, 10, .7) 100%); }
+.panel .seal { position: absolute; z-index: 1; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; opacity: .95; filter: drop-shadow(0 2px 10px rgba(10, 10, 10, .8)); }
+.lede { font-size: 20px; line-height: 1.55; color: var(--ink); max-width: 62ch; }
+
+/* ------------------------------------------------------------------ controls */
+.btn, button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 12px 22px;
+  color: var(--black); background: var(--marble); border: 1px solid var(--marble); border-radius: 99px;
+  cursor: pointer; text-decoration: none; white-space: nowrap; font-size: 12px; font-weight: 600;
+  transition: background-color .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .12s var(--ease);
+}
+.btn:hover, button:hover { background: #fff; color: var(--black); border-color: #fff; }
+.btn:active, button:active { transform: scale(.98); }
+.btn .arr { font-family: var(--mono); letter-spacing: 0; }
+button.ghost, .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+button.ghost:hover, .btn.ghost:hover { border-color: var(--gold); color: #fff; background: transparent; }
+button.danger { background: transparent; color: var(--gold); border-color: var(--gold); }
+button.danger:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+button[disabled] { opacity: .5; cursor: progress; }
+input, textarea, select {
+  font: 16px/1.5 var(--serif); font-variation-settings: "opsz" 14; color: var(--ink); background: var(--black-2);
+  border: 1px solid var(--line-2); border-radius: 2px; padding: 10px 12px; width: 100%; max-width: 100%;
+  transition: border-color .18s var(--ease);
+}
+input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+textarea { min-height: 104px; resize: vertical; font-family: var(--mono); font-size: 14px; }
+label { display: block; color: var(--stone); margin: 14px 0 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.row > * { flex: 1 1 150px; }
+.row > button { flex: 0 0 auto; }
+.row > .wide { flex-basis: 280px; }
+.gap { margin-top: 28px; }
+details summary { cursor: pointer; color: var(--ink-2); font-style: italic; padding: 6px 0; }
+
+/* ------------------------------------------------------------------ data: hairline rows, mono numbers */
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--stone); font-size: 10px; border-bottom-color: var(--gold-line); white-space: nowrap; }
+td.num, td .num { font-size: 13px; white-space: nowrap; }
+tbody tr { transition: background-color .18s var(--ease); }
+tbody tr:hover { background: rgba(217, 212, 204, .03); }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+pre { background: var(--black-2); border: 1px solid var(--line); border-left: 1px solid var(--gold-line); border-radius: 2px; padding: 14px 16px; overflow: auto; font: 12.5px/1.55 var(--mono); color: var(--ink-2); max-height: 440px; white-space: pre; }
+pre.mini { max-height: 160px; margin: 0; padding: 8px 10px; }
+.break { word-break: break-all; overflow-wrap: anywhere; }
+.grid { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid var(--gold-line); }
+.card { padding: 22px 24px 24px 0; min-width: 0; border-bottom: 1px solid var(--line); }
+.grid > .card + .card { padding-left: 24px; border-left: 1px solid var(--line); }
+.card > .cap { color: var(--stone); margin: 0 0 8px; }
+.card > .cap ~ .cap { margin-top: 18px; }
+.big { font: 400 clamp(44px, 7vw, 84px)/1 var(--mono); letter-spacing: -.04em; margin: 4px 0 10px; }
+.pill { display: inline-block; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 99px; color: var(--ink-2); white-space: nowrap; font-size: 9.5px; letter-spacing: .18em; }
+.pill.ok { color: var(--gold); border-color: var(--gold-line); }
+.pill.bad { color: var(--black); background: var(--marble); border-color: var(--marble); }
+.note { border-left: 1px solid var(--gold-line); padding: 2px 0 2px 16px; color: var(--ink-2); font-style: italic; }
+.warn { border-left-color: var(--gold); color: var(--ink); }
+.key { border: 1px dashed var(--gold); padding: 12px 14px; border-radius: 2px; font: 13px/1.5 var(--mono); color: var(--marble); word-break: break-all; background: rgba(201, 164, 92, .05); }
+dl { display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 0; border-top: 1px solid var(--gold-line); }
+dt, dd { padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0; }
+dt { color: var(--stone); padding-right: 16px; }
+ul, ol { padding-left: 1.2em; }
+li { margin-bottom: .45em; }
+li::marker { color: var(--gold); }
+#toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--marble); color: var(--black); padding: 11px 18px; border-radius: 2px; border-left: 3px solid var(--gold); font-size: 15px; max-width: calc(100vw - 32px); z-index: 80; }
+#toast.bad { background: var(--black); color: var(--marble); border: 1px solid var(--gold); border-left-width: 3px; }
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------------ footer */
+footer.site { position: relative; z-index: 2; border-top: 1px solid var(--gold-line); padding: 64px 0 40px; overflow: hidden; }
+footer.site .wordmark { display: block; white-space: nowrap; font-size: clamp(40px, 10.4vw, 170px); line-height: .82; letter-spacing: -.01em; font-weight: 500; font-variation-settings: "opsz" 96; margin: 0 0 30px; }
+footer.site .cols { display: flex; flex-wrap: wrap; gap: 18px 48px; justify-content: space-between; align-items: flex-start; }
+footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer.site nav a { text-decoration: none; color: var(--ink-2); }
+footer.site nav a:hover { color: var(--ink); }
+footer.site .quote { color: var(--ink-2); max-width: 36ch; margin: 0; }
+footer.site .fine { width: 100%; color: var(--stone); font-size: 14px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  header.site .wrap { gap: 10px 16px; }
+  nav.main { gap: 2px 16px; }
+  .page-head { grid-template-columns: 1fr; padding-top: 10px; }
+  .panel { height: 150px; order: -1; }
+  .lede { font-size: 18px; }
+  .grid > .card + .card { padding-left: 0; border-left: 0; }
+  .card { padding-right: 0; }
+  th, td { padding: 9px 10px 9px 0; }
+  dl { grid-template-columns: 1fr; }
+  dt { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* the operator's maintenance line (admin panel), rendered into the HTML by the server */
+.ops-banner { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px; text-align: center; background: var(--black-2); border-top: 1px solid var(--gold-line); color: var(--marble); font: 13px/1.5 var(--mono); }

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Superstes operator panel (owner only).">
+<meta name="theme-color" content="#0a0a0a">
+<title>Admin</title>
+<meta property="og:title" content="Superstes admin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="wrap" id="main">
+  <header class="head">
+    <img src="/art/mark.svg" alt="" width="30" height="30">
+    <h1>Superstes <em>admin</em></h1>
+    <button id="logout" class="ghost" type="button" hidden>Log out</button>
+  </header>
+
+  <section id="login" class="card" hidden>
+    <h2>Log in</h2>
+    <p class="mute">One password per session. Edits after this save without asking again (session lasts 12 hours).</p>
+    <form id="login-form" autocomplete="on">
+      <label for="pw">Password</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" required maxlength="200">
+      <button type="submit">Log in</button>
+      <p id="login-msg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="editor" hidden>
+    <section class="card" aria-labelledby="st-h">
+      <div class="row"><h2 id="st-h">Live status</h2><button id="refresh" class="ghost" type="button">Refresh</button></div>
+      <p class="mute">Read from this server every 15 seconds while the panel is open.</p>
+      <dl id="status" class="kv"><dt>Status</dt><dd>loading…</dd></dl>
+      <p id="llm-note" class="note" hidden></p>
+      <h3>Error log, newest last</h3>
+      <pre id="errors" class="log">loading…</pre>
+    </section>
+
+    <section class="card" aria-labelledby="gate-h">
+      <h2 id="gate-h">Launch gate</h2>
+      <p class="mute">Saved on the server and live on the site within a few seconds (no rebuild). While "Launched" is off the site shows no ticker, CA or buy button anywhere.</p>
+      <p id="state" class="state"></p>
+      <form id="cfg-form" novalidate>
+        <label for="ca">Token contract address (CA)</label>
+        <input id="ca" name="ca" placeholder="0x… (40 hex characters) or empty" spellcheck="false" autocomplete="off" maxlength="42">
+
+        <label for="buyUrl">Pons link (LOCKEY page of the token)</label>
+        <input id="buyUrl" name="buyUrl" type="url" placeholder="https://…" spellcheck="false" autocomplete="off">
+
+        <label for="github">GitHub repository</label>
+        <input id="github" name="github" type="url" placeholder="https://github.com/…" spellcheck="false" autocomplete="off">
+
+        <fieldset>
+          <legend>Switch on only when true</legend>
+          <label class="check"><input type="checkbox" name="launched"> Launched: show the ticker, the CA and the buy button on the site</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Operator switches</legend>
+          <label class="check"><input type="checkbox" name="chatLlmPaused"> Pause the chat LLM (the rules engine answers, costs nothing)</label>
+          <label class="check"><input type="checkbox" name="faucetPaused"> Pause the fork faucet (wallet Receive)</label>
+        </fieldset>
+
+        <label for="banner">Maintenance banner (plain text on every page, pinned to the bottom, empty = off)</label>
+        <input id="banner" name="banner" maxlength="200" spellcheck="true" autocomplete="off" placeholder="e.g. The demo chain restarts at 03:00 UTC.">
+
+        <button type="submit">Save</button>
+        <p id="cfg-msg" class="msg" role="status"></p>
+        <p id="updated" class="mute small"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="kit-h">
+      <h2 id="kit-h">X kit</h2>
+      <p class="mute">Each post opens x.com with the text filled in. Nothing is posted from here.</p>
+      <p id="kit-profile" class="small"></p>
+      <ol id="kit" class="kit"><li class="mute">loading…</li></ol>
+    </section>
+  </div>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

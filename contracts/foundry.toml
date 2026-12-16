@@ -1,0 +1,19 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc_version = "0.8.28"
+optimizer = true
+optimizer_runs = 2000
+evm_version = "cancun"
+via_ir = false
+remappings = ["forge-std/=lib/forge-std/src/"]
+gas_reports = ["SuperstesAccount", "SuperstesFactory"]
+
+[fuzz]
+runs = 64
+
+[lint]
+lint_on_build = false

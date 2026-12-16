@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Verify · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap">
+  <header class="page-head">
+    <div class="ph-text">
+      <p class="cap">Do not trust it. Check it.</p>
+      <h1 class="marble">Verify</h1>
+      <p class="aside">Test output, gas, the deployed fork contracts, every address checked on the fork, and recent trades you can trace.</p>
+    </div>
+    <figure class="panel" aria-hidden="true"><picture><source type="image/avif" srcset="/art/eye-detail-900.avif"><source type="image/webp" srcset="/art/eye-detail-900.webp"><img src="/art/eye-detail-900.jpg" width="900" height="900" alt="" decoding="async"></picture><img class="seal" src="/art/mark-gold.svg" alt="" width="84" height="84"></figure>
+  </header>
+  <h2>Contracts on the fork</h2><div id="v-deploy"></div>
+  <h2>Gas per action</h2><pre id="v-gas">…</pre>
+  <h2>Recent trades (fork traces)</h2>
+  <div class="scroll"><table><thead><tr><th>Rule</th><th>Leaf</th><th>Path</th><th>Gas</th><th>Tx</th><th></th></tr></thead><tbody id="v-trades"></tbody></table></div>
+  <pre id="v-trace" hidden></pre>
+  <h2>Addresses checked on the fork at boot</h2>
+  <div class="scroll"><table><thead><tr><th>Check</th><th>Address</th><th>Result</th></tr></thead><tbody id="v-addr"></tbody></table></div>
+  <h2>forge test (unit)</h2><pre id="v-unit">…</pre>
+  <h2>forge test (fork of {{chain}})</h2><pre id="v-fork">…</pre>
+  <h2>npm test</h2><pre id="v-npm">…</pre>
+  <h2>Source</h2><ul id="v-src"></ul>
+</main>
+<!--@footer-->
+<script type="module" src="/js/verify.js"></script>
+</body>
+</html>

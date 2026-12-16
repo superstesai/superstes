@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Status · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap">
+  <header class="page-head">
+    <div class="ph-text">
+      <p class="cap">Every source, every error</p>
+      <h1 class="marble">Status</h1>
+      <p class="aside">Each data source, when it last updated and its last error. Times UTC.</p>
+    </div>
+    <figure class="panel" aria-hidden="true"><picture><source type="image/avif" srcset="/art/finale-900.avif"><source type="image/webp" srcset="/art/finale-900.webp"><img src="/art/finale-900.jpg" width="900" height="386" alt="" decoding="async"></picture><img class="seal" src="/art/mark-gold.svg" alt="" width="84" height="84"></figure>
+  </header>
+  <div class="scroll"><table><thead><tr><th>Source</th><th>State</th><th>Last update</th><th>Detail</th></tr></thead><tbody id="s-rows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+</main>
+<!--@footer-->
+<script type="module" src="/js/status.js"></script>
+</body>
+</html>

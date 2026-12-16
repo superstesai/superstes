@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm ci
+        working-directory: cli
+      - run: npm test
+      - run: npm run build
+      - name: npm pack (dry run) of the CLI
+        working-directory: cli
+        run: npm pack --dry-run
+
+  forge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: forge test (unit + fork tests against a read-only fork of Robinhood Chain)
+        working-directory: contracts
+        env:
+          FORK_RPC: https://rpc.mainnet.chain.robinhood.com
+        run: forge test -vv

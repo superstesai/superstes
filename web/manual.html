@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Manual mode · {{name}}</title>
+</head>
+<body>
+<!--@header-->
+<main id="main" class="wrap">
+  <header class="page-head">
+    <div class="ph-text">
+      <p class="cap">Fork demo · manual mode</p>
+      <h1 class="marble">Every step by hand</h1>
+      <p class="aside">Everything on this page runs on a local fork of {{chain}}: real contracts, real pools and real stock-token code, fork state only. Funds come from the fork faucet. Nothing here touches mainnet. Prefer to talk? <a href="/app">Open the chat</a>.</p>
+    </div>
+    <figure class="panel" aria-hidden="true"><picture><source type="image/avif" srcset="/art/keytree-900.avif"><source type="image/webp" srcset="/art/keytree-900.webp"><img src="/art/keytree-900.jpg" width="900" height="900" alt="" decoding="async"></picture><img class="seal" src="/art/mark-gold.svg" alt="" width="84" height="84"></figure>
+  </header>
+
+  <section id="s-rules" aria-labelledby="h-rules">
+    <h2 id="h-rules">1. Write your rules</h2>
+    <label for="rules">Rules in plain words</label>
+    <textarea id="rules" spellcheck="false">buy $20 of NVDA every day, never more than $100 a week, stop if NVDA drops 15% in a day</textarea>
+    <div class="row"><button id="b-compile">Compile rules</button><span id="compiler" class="dim"></span></div>
+    <div id="compiled" hidden>
+      <h3>Compiled policy</h3>
+      <p id="c-summary"></p>
+      <div id="c-notes"></div>
+      <pre id="c-json" class="break"></pre>
+      <p class="dim">The caps, tokens and slippage limit are written into your account contract and enforced there. The schedule and stop rules are run by the agent.</p>
+      <div class="row"><button id="b-create">Confirm and create the account</button></div>
+      <p id="create-status" class="dim" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="s-open" aria-labelledby="h-open">
+    <h2 id="h-open">Or open an account you made in this browser</h2>
+    <div class="row"><select id="mine" aria-label="Your accounts"></select><button class="ghost" id="b-open">Open</button></div>
+  </section>
+
+  <section id="s-acct" hidden aria-labelledby="h-acct">
+    <h2 id="h-acct">2. Your agent account</h2>
+    <p class="break mono" id="a-addr"></p>
+    <p class="dim" id="a-meta"></p>
+    <div class="grid">
+      <div class="card"><p class="cap">Balances</p><table><tbody id="a-bal"></tbody></table></div>
+      <div class="card"><p class="cap">Spent vs on-chain caps</p><table><tbody id="a-caps"></tbody></table></div>
+      <div class="card"><p class="cap">Keys</p><table><tbody id="a-keys"></tbody></table></div>
+    </div>
+    <h3 class="gap">Run it</h3>
+    <div class="row">
+      <button id="b-fund" class="ghost">Fork faucet: +100 USDG</button>
+      <button id="b-tick">Run a tick now</button>
+      <button id="b-warp" class="ghost">Skip 1 day (fork time)</button>
+      <button id="b-shock" class="ghost">Drop the price 20% on the fork pool</button>
+    </div>
+    <p class="dim">A tick runs every due rule: price from the fork pool, stop rules, the on-chain policy check (eth_call), then a WOTS+ signature with the next unused leaf and a submit through the relayer. "Skip 1 day" moves the fork clock forward 24 h and ticks every agent. The price drop is a real swap into the pool by a fork-only account.</p>
+    <h3>Decisions</h3>
+    <div class="scroll"><table><thead><tr><th>Fork time</th><th>Decision</th><th>Reason</th><th>Leaf</th><th>Path</th><th>Gas</th><th>Tx</th></tr></thead><tbody id="a-journal"></tbody></table></div>
+  </section>
+
+  <section id="s-owner" hidden aria-labelledby="h-owner">
+    <h2 id="h-owner">3. Owner panel</h2>
+    <p class="note" id="o-custody"></p>
+    <h3>Caps</h3>
+    <div class="row">
+      <div><label for="o-act">Per trade (USD)</label><input id="o-act" inputmode="decimal"></div>
+      <div><label for="o-day">Per UTC day (USD)</label><input id="o-day" inputmode="decimal"></div>
+      <div><label for="o-week">Per week (USD)</label><input id="o-week" inputmode="decimal"></div>
+      <div><label for="o-slip">Max slippage (bps)</label><input id="o-slip" inputmode="numeric"></div>
+      <button id="b-caps">Sign and set caps</button>
+    </div>
+    <h3>Pause</h3>
+    <div class="row"><button id="b-pause" class="danger">Pause the agent</button><button id="b-unpause" class="ghost">Unpause</button></div>
+    <h3>Withdraw</h3>
+    <div class="row">
+      <div><label for="w-token">Token</label><select id="w-token"></select></div>
+      <div><label for="w-amt">Amount</label><input id="w-amt" inputmode="decimal" placeholder="10"></div>
+      <div class="wide"><label for="w-to">To address</label><input id="w-to" spellcheck="false" placeholder="0x…"></div>
+      <button id="b-withdraw">Sign and withdraw</button>
+    </div>
+    <h3>Rotate the agent key</h3>
+    <p class="dim">The server makes a new 1,024-leaf agent key tree; you sign the switch with an owner key. The old agent key stops working at once.</p>
+    <div class="row"><button id="b-rotate" class="ghost">Sign and rotate the agent key</button></div>
+    <p id="o-status" class="dim" aria-live="polite"></p>
+  </section>
+</main>
+<!--@footer-->
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
