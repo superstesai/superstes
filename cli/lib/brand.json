@@ -13,7 +13,7 @@
   "launched": false,
   "ca": "",
   "pons": "",
-  "github": "",
+  "github": "https://github.com/superstesai/superstes",
   "palette": { "black": "#0a0a0a", "marble": "#d9d4cc", "stone": "#8c8780", "gold_rare": "#c9a45c" },
   "type": { "display": "high-contrast Didone serif in caps, marble texture inside the letters (style ref ref/style-seraphim.jpg)", "quotes": "italic serif", "labels": "tiny spaced caps", "numbers": "JetBrains Mono" },
   "pq_line": "The agent signs every action with a one-time WOTS+ key from a Merkle key tree; the contract checks the hash signature before anything moves. Its ECDSA wallet only pays gas."
